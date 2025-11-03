@@ -16,15 +16,14 @@ export const getActiveCategories = () => {
   return api.get('/api/categories/active');
 };
 
-// --- THIS IS THE NEW FUNCTION YOU WERE MISSING ---
-export const getProductsByCategoryName = (categoryName, page = 0, size = 12) => {
-  // This now correctly calls the backend endpoint with the category name
-  return api.get(`/api/products/category/${categoryName}`, {
+// FIX: Use category ID instead of name
+export const getProductsByCategory = (categoryId, page = 0, size = 12) => {
+  return api.get(`/api/products/category/${categoryId}`, {
     params: { page, size },
   });
 };
 
-// This function is for searching by keyword
+// Search by keyword
 export const searchProducts = (keyword, page = 0, size = 12) => {
   return api.get('/api/products/search', {
     params: { keyword, page, size },

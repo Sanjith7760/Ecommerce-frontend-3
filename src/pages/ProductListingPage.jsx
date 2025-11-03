@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Pagination } from 'react-bootstrap';
 import { useSearchParams } from 'react-router-dom';
-import { getAllProducts, getActiveCategories, getProductsByCategoryName, searchProducts } from '../services/productService';
+import { getAllProducts, getActiveCategories, getProductsByCategory, searchProducts } from '../services/productService';
 import AppSpinner from '../components/common/AppSpinner';
 import ErrorAlert from '../components/common/ErrorAlert';
 import CategoryMenu from '../components/product/CategoryMenu';
@@ -18,51 +18,62 @@ const ProductListingPage = () => {
   });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [title, setTitle] = useState('Products');
+  const [title, setTitle] = useState('All Products');
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeCategoryName, setActiveCategoryName] = useState(null); // Changed to name
+  const [activeCategoryId, setActiveCategoryId] = useState(null);
 
-  // --- THIS IS THE CORRECTED USEEFFECT ---
   useEffect(() => {
     const fetchData = async () => {
       try {
         setIsLoading(true);
         setError(null);
         
-        // 1. Always fetch categories for the sidebar
+        // 1. Fetch categories for sidebar
         const categoriesResponse = await getActiveCategories();
         setCategories(categoriesResponse.data);
 
-        // 2. Read parameters from the URL
+        // 2. Get query parameters
         const page = parseInt(searchParams.get('page') || '0', 10);
         const keyword = searchParams.get('search');
-        const categoryName = searchParams.get('category'); // This will be "men", "women", etc.
+        const categoryName = searchParams.get('category');
         
-        setActiveCategoryName(categoryName); // Store the name for the UI
-
         let productResponse;
+        
         if (keyword) {
-          // --- SEARCH LOGIC ---
+          // SEARCH MODE
           setTitle(`Search results for "${keyword}"`);
+          setActiveCategoryId(null);
           productResponse = await searchProducts(keyword, page);
         } else if (categoryName) {
-          // --- CATEGORY LOGIC (FIXED) ---
-          const cat = categoriesResponse.data.find(c => c.name.toLowerCase() === categoryName.toLowerCase());
-          setTitle(cat ? cat.name : 'Products');
-          productResponse = await getProductsByCategoryName(categoryName, page);
+          // CATEGORY MODE - Find category by name and use its ID
+          const foundCategory = categoriesResponse.data.find(
+            c => c.name.toLowerCase() === categoryName.toLowerCase()
+          );
+          
+          if (foundCategory) {
+            setTitle(foundCategory.name);
+            setActiveCategoryId(foundCategory.id);
+            productResponse = await getProductsByCategory(foundCategory.id, page);
+          } else {
+            setTitle('All Products');
+            setActiveCategoryId(null);
+            productResponse = await getAllProducts(page);
+          }
         } else {
-          // --- DEFAULT (ALL PRODUCTS) LOGIC ---
+          // ALL PRODUCTS MODE
           setTitle('All Products');
+          setActiveCategoryId(null);
           productResponse = await getAllProducts(page);
         }
 
-        // 3. Set the state
+        // 3. Set products and pagination data
         const { products, totalPages, currentPage } = productResponse.data;
         setProducts(products);
         setPageData({ totalPages, currentPage });
 
       } catch (err) {
+        console.error('Error fetching products:', err);
         setError(err.response?.data?.message || 'Failed to load products.');
       } finally {
         setIsLoading(false);
@@ -70,27 +81,27 @@ const ProductListingPage = () => {
     };
 
     fetchData();
-  }, [searchParams]); // This correctly re-runs whenever the URL changes
-  
-  // --- END OF CORRECTION ---
+  }, [searchParams]);
 
   const handlePageChange = (pageNumber) => {
-    // pageNumber is 1-based, backend is 0-based
     setSearchParams(params => {
       params.set('page', pageNumber - 1);
       return params;
     });
   };
 
-  const handleCategoryClick = (categoryName) => { // Changed to pass name
-    setSearchParams({ category: categoryName, page: 0 });
+  const handleCategoryClick = (categoryId) => {
+    const category = categories.find(c => c.id === categoryId);
+    if (category) {
+      setSearchParams({ category: category.name.toLowerCase(), page: 0 });
+    }
   };
   
   const handleShowAll = () => {
-     setSearchParams({ page: 0 });
+    setSearchParams({ page: 0 });
   };
 
-  // Create Pagination items
+  // Create pagination items
   let paginationItems = [];
   if (pageData.totalPages > 1) {
     for (let number = 1; number <= pageData.totalPages; number++) {
@@ -111,21 +122,27 @@ const ProductListingPage = () => {
   }
 
   return (
-    <Container fluid className="my-4">
+    <Container fluid className="my-4 px-4">
       <Row>
-        {/* 1. Category Sidebar */}
-        <Col md={3} lg={2}>
+        {/* Category Sidebar */}
+        <Col md={3} lg={2} className="mb-4">
           <CategoryMenu
             categories={categories}
-            activeCategoryId={activeCategoryName} // Pass the name
-            onCategoryClick={(name) => handleCategoryClick(name)} // Pass the name
+            activeCategoryId={activeCategoryId}
+            onCategoryClick={handleCategoryClick}
             onShowAllClick={handleShowAll}
           />
         </Col>
 
-        {/* 2. Product Grid */}
+        {/* Product Grid */}
         <Col md={9} lg={10}>
-          <h3 className="mb-4">{title}</h3>
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <h3 className="fw-bold">{title}</h3>
+            <span className="text-muted">
+              {products.length > 0 ? `${products.length} Products` : 'No Products'}
+            </span>
+          </div>
+          
           {error && <ErrorAlert message={error} />}
           
           {products.length > 0 ? (
@@ -140,7 +157,10 @@ const ProductListingPage = () => {
               )}
             </>
           ) : (
-            <p className="text-center text-muted">No products found.</p>
+            <div className="text-center py-5">
+              <i className="bi bi-inbox fs-1 text-muted"></i>
+              <p className="text-muted mt-3 fs-5">No products found.</p>
+            </div>
           )}
         </Col>
       </Row>

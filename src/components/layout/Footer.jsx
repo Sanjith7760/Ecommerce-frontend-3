@@ -5,62 +5,137 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="bg-dark text-white p-4 p-md-5 mt-auto">
-      <div className="container">
-        <div className="row">
-          {/* Column 1: Categories */}
-          <div className="col-lg-3 col-md-6 mb-4">
-            <h5 className="text-uppercase mb-3">Shop</h5>
-            <ul className="list-unstyled">
-              <li><Link to="/products?category=men" className="text-white text-decoration-none">Men</Link></li>
-              <li><Link to="/products?category=women" className="text-white text-decoration-none">Women</Link></li>
-              <li><Link to="/products?category=kids" className="text-white text-decoration-none">Kids</Link></li>
-              <li><Link to="/products?category=home" className="text-white text-decoration-none">Home & Living</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 2: Useful Links */}
-          <div className="col-lg-3 col-md-6 mb-4">
-            <h5 className="text-uppercase mb-3">Useful Links</h5>
-            <ul className="list-unstyled">
-              <li><Link to="/account" className="text-white text-decoration-none">Your Account</Link></li>
-              <li><Link to="/account/orders" className="text-white text-decoration-none">Track Orders</Link></li>
-              <li><Link to="/contact" className="text-white text-decoration-none">Contact Us</Link></li>
-              <li><Link to="/faq" className="text-white text-decoration-none">FAQ</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 3: About */}
-          <div className="col-lg-3 col-md-6 mb-4">
-            <h5 className="text-uppercase mb-3">About Us</h5>
-            <p>
-              Your e-commerce platform, bringing you the latest trends
-              from all your favorite brands.
-            </p>
-          </div>
-
-          {/* Column 4: Social */}
-          <div className="col-lg-3 col-md-6 mb-4">
-            <h5 className="text-uppercase mb-3">Follow Us</h5>
-            <div className="d-flex">
-              <a href="#" className="text-white me-3 fs-4"><i className="bi bi-facebook"></i></a>
-              <a href="#" className="text-white me-3 fs-4"><i className="bi bi-instagram"></i></a>
-              <a href="#" className="text-white me-3 fs-4"><i className="bi bi-twitter"></i></a>
-              <a href="#" className="text-white fs-4"><i className="bi bi-youtube"></i></a>
+    <footer className="bg-dark text-white mt-auto">
+      <div className="container py-5">
+        <div className="row g-4">
+          {/* Column 1: About Wi-Shop */}
+          <div className="col-lg-4 col-md-6">
+            <div className="mb-3">
+              <div 
+                className="d-inline-flex align-items-center justify-content-center rounded-circle me-2"
+                style={{ 
+                  width: '40px', 
+                  height: '40px', 
+                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  fontWeight: 'bold',
+                  fontSize: '18px'
+                }}
+              >
+                Wi
+              </div>
+              <span className="fw-bold fs-5" style={{ 
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent'
+              }}>
+                Wi-Shop
+              </span>
             </div>
+            <p className="text-light" style={{ lineHeight: '1.8' }}>
+              Your ultimate destination for fashion, lifestyle, and home essentials. 
+              Experience the joy of online shopping with Wi-Shop - where quality meets style.
+            </p>
+            <div className="d-flex gap-3 mt-3">
+              <a href="#" className="text-light fs-4" style={{ transition: 'color 0.3s' }}>
+                <i className="bi bi-facebook"></i>
+              </a>
+              <a href="#" className="text-light fs-4" style={{ transition: 'color 0.3s' }}>
+                <i className="bi bi-instagram"></i>
+              </a>
+              <a href="#" className="text-light fs-4" style={{ transition: 'color 0.3s' }}>
+                <i className="bi bi-twitter"></i>
+              </a>
+              <a href="#" className="text-light fs-4" style={{ transition: 'color 0.3s' }}>
+                <i className="bi bi-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Shop Categories */}
+          <div className="col-lg-2 col-md-6">
+            <h5 className="text-uppercase mb-3 fw-bold">Shop</h5>
+            <ul className="list-unstyled">
+              <li className="mb-2">
+                <Link to="/products" className="text-light text-decoration-none">All Products</Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/products?category=men" className="text-light text-decoration-none">Men</Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/products?category=women" className="text-light text-decoration-none">Women</Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/products?category=kids" className="text-light text-decoration-none">Kids</Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/products?category=home" className="text-light text-decoration-none">Home & Living</Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Customer Service */}
+          <div className="col-lg-3 col-md-6">
+            <h5 className="text-uppercase mb-3 fw-bold">Customer Service</h5>
+            <ul className="list-unstyled">
+              <li className="mb-2">
+                <Link to="/account" className="text-light text-decoration-none">My Account</Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/account/orders" className="text-light text-decoration-none">Track Orders</Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/wishlist" className="text-light text-decoration-none">Wishlist</Link>
+              </li>
+              <li className="mb-2">
+                <a href="#" className="text-light text-decoration-none">Help Center</a>
+              </li>
+              <li className="mb-2">
+                <a href="#" className="text-light text-decoration-none">Returns & Refunds</a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Contact Info */}
+          <div className="col-lg-3 col-md-6">
+            <h5 className="text-uppercase mb-3 fw-bold">Contact Us</h5>
+            <ul className="list-unstyled">
+              <li className="mb-2 d-flex align-items-start">
+                <i className="bi bi-geo-alt-fill me-2 mt-1"></i>
+                <span className="text-light">123 Fashion Street, Delhi, India</span>
+              </li>
+              <li className="mb-2 d-flex align-items-center">
+                <i className="bi bi-telephone-fill me-2"></i>
+                <span className="text-light">+91 9876543210</span>
+              </li>
+              <li className="mb-2 d-flex align-items-center">
+                <i className="bi bi-envelope-fill me-2"></i>
+                <span className="text-light">support@wi-shop.com</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <hr className="bg-secondary" />
+        <hr className="bg-secondary my-4" />
 
-        <div className="row text-center text-md-start">
-          <div className="col-md-6">
-            <p>&copy; {new Date().getFullYear()} E-Commerce. All Rights Reserved.</p>
+        <div className="row align-items-center">
+          <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
+            <p className="mb-0 text-light">
+              &copy; {new Date().getFullYear()} Wi-Shop. All Rights Reserved.
+            </p>
           </div>
-          <div className="col-md-6 text-md-end">
+          <div className="col-md-6 text-center text-md-end">
             <ul className="list-inline mb-0">
-              <li className="list-inline-item"><Link to="/privacy" className="text-white text-decoration-none">Privacy Policy</Link></li>
-              <li className="list-inline-item"><Link to="/terms" className="text-white text-decoration-none">Terms of Use</Link></li>
+              <li className="list-inline-item">
+                <Link to="/privacy" className="text-light text-decoration-none small">Privacy Policy</Link>
+              </li>
+              <li className="list-inline-item">|</li>
+              <li className="list-inline-item">
+                <Link to="/terms" className="text-light text-decoration-none small">Terms of Service</Link>
+              </li>
+              <li className="list-inline-item">|</li>
+              <li className="list-inline-item">
+                <a href="#" className="text-light text-decoration-none small">Shipping Policy</a>
+              </li>
             </ul>
           </div>
         </div>
