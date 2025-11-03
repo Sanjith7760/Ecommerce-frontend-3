@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce</title>
+
+    <style>
+      /* Styles for the Admin Sidebar */
+      .nav-pills-admin .nav-link {
+        color: #adb5bd;
+      }
+      .nav-pills-admin .nav-link:hover {
+        color: #fff;
+        background-color: #343a40;
+      }
+      .nav-pills-admin .nav-link.active {
+        color: #000;
+        background-color: #fff;
+        font-weight: bold;
+      }
+
+      /* Fix for Admin Layout on mobile */
+      @media (max-width: 767.98px) {
+        .admin-sidebar {
+          height: auto !important;
+          position: relative !important;
+        }
+        .admin-content {
+          height: auto !important;
+          max-height: none !important;
+          overflow-y: visible !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
